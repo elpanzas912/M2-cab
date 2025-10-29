@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Calculadora de Precio por m² - Zonaprop + Promedios",
+  "version": "1.0",
+  "description": "Calcula el precio/m² y lo compara con el promedio del barrio (datos de Mudafy).",
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://datawrapper.dwcdn.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.zonaprop.com.ar/propiedades/*",
+        "*://*.zonaprop.com.ar/*-venta*",
+        "*://*.zonaprop.com.ar/*-alquiler*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
